@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Macmacaan - Startsida</title>
+
+    <!-- Länk till ikoner för sociala medier -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+
+/* ===== FÄRGER PÅ HEMSIDAN ===== */
+
+:root {
+    --gron: #858B65;       /* Ljus olivgrön */
+    --morkgron: #858B65;   /* Samma olivgröna färg */
+    --kramvit: #F5F0E5;    /* Krämvit */
+    --beige: #E5D8C3;      /* Beige */
+    --guld: #B69A61;       /* Guld */
+    --brun: #49392C;       /* Mörkbrun */
+}
+
+/* ===== GRUNDINSTÄLLNINGAR ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--kramvit);
+    color: var(--brun);
+}
+
+/* Hela hemsidans grundlayout */
+
+.site {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== MENYRADEN LÄNGST UPP ===== */
+
+.site-nav {
+    background: var(--gron);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--guld);
+}
+
+/* Innehållet i menyraden */
+
+.nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 22px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Restaurangens namn och logotyp */
+
+.brand {
+    color: var(--kramvit);
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+/* Guldfärg på logotypens detaljer */
+
+.brand span {
+    color: var(--guld);
+}
+
+/* Menyns länkar */
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a {
+    color: var(--kramvit);
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+    letter-spacing: 1px;
+}
+
+/* Färg när man håller musen över menyn */
+
+nav a:hover {
+    color: var(--guld);
+}
+
+/* ===== HAMBURGEMENY FÖR MOBIL ===== */
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--kramvit);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* ===== STOR BAKGRUNDSBILD PÅ STARTSIDAN ===== */
+
+.hero {
+    min-height: 580px;
+
+    background:
+    linear-gradient(
+        rgba(20,30,23,0.50),
+        rgba(20,30,23,0.65)
+    ),
+
+    url("https://images.unsplash.com/photo-1488477181946-6428a0291777")
+    center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Texten ovanpå bakgrundsbilden */
+
+.hero-content {
+    color: var(--kramvit);
+    max-width: 750px;
+}
+
+/* Stor välkomstrubrik */
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+}
+
+/* Text under välkomstrubriken */
+
+.hero p {
+    font-size: 21px;
+    line-height: 1.7;
+    color: var(--beige);
+}
+
+/* Liten guldfärgad linje */
+
+.guldlinje {
+    width: 80px;
+    height: 2px;
+    background: var(--guld);
+    margin: 25px auto;
+}
+
+/* ===== RUBRIK UNDER BAKGRUNDSBILDEN ===== */
+
+.site-header {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.site-header h2 {
+    color: var(--gron);
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.site-header p {
+    color: #766A59;
+    font-size: 17px;
+}
+
+/* ===== HUVUDINNEHÅLL ===== */
+
+.site-content {
+    flex: 1;
+    max-width: 1100px;
+    width: 100%;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Den ljusa innehållsrutan */
+
+.content-main {
+    background: #EAE2D3;
+    padding: 45px;
+    border-radius: 5px;
+    border-top: 3px solid var(--guld);
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+/* Rubriken i innehållet */
+
+.content-main h2 {
+    color: var(--gron);
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+/* Texten i innehållet */
+
+.content-main p {
+    line-height: 1.9;
+    font-size: 17px;
+    margin-bottom: 20px;
+    color: var(--brun);
+}
+
+/* ===== MÖRKGRÖN RUTA MED CAFÉETS CITAT ===== */
+
+.content-card {
+    background: var(--gron);
+    color: var(--kramvit);
+    padding: 35px;
+    margin-top: 35px;
+    border-left: 4px solid var(--guld);
+    border-radius: 4px;
+}
+
+/* Rubriken i den mörkgröna rutan */
+
+.content-card h3 {
+    color: var(--guld);
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+/* Listan i den mörkgröna rutan */
+
+.content-card ul {
+    margin-left: 25px;
+    line-height: 2;
+    font-size: 16px;
+    color: var(--kramvit);
+}
+
+/* ===== FOOTER LÄNGST NER ===== */
+
+.site-footer {
+    background: var(--morkgron);
+    color: var(--kramvit);
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+    border-top: 2px solid var(--guld);
+}
+
+.site-footer p {
+    margin-bottom: 15px;
+}
+
+/* Ikonerna för sociala medier */
+
+.social-icons a {
+    display: inline-block;
+    color: var(--guld);
+    font-size: 23px;
+    margin: 10px 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* Färg när man håller musen över ikonerna */
+
+.social-icons a:hover {
+    color: var(--kramvit);
+}
+
+/* ===== ANPASSNING FÖR MOBIL OCH SURFPLATTA ===== */
+
+@media (max-width: 900px) {
+
+    .nav-inner {
+        padding: 18px 20px;
+    }
+
+    /* Visa hamburgermenyn på mindre skärmar */
+
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Dölj menyn tills man klickar */
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--gron);
+        padding: 15px 25px;
+        gap: 0;
+        border-top: 1px solid var(--guld);
+    }
+
+    /* Visa menyn när man klickar */
+
+    nav ul.show {
+        display: flex;
+    }
+
+    nav a {
+        display: block;
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero {
+        min-height: 430px;
+    }
+
+    .content-main {
+        padding: 25px;
+    }
+}
+
+/* Extra anpassning för små mobilskärmar */
+
+@media (max-width: 480px) {
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .site-header h2 {
+        font-size: 29px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== HELA SIDANS INNEHÅLL ===== -->
+
+<div class="site">
+
+    <!-- MENY OCH LOGOTYP -->
+
+    <header class="site-nav">
+
+        <div class="nav-inner">
+
+            <!-- Caféets namn -->
+
+            <a href="Cafe.html" class="brand">
+                 𝓜𝓪𝓬𝓶𝓪𝓬𝓪𝓪𝓷 <span></span>
+            </a>
+
+            <!-- Knapp för mobilmenyn -->
+
+            <button class="menu-toggle"
+            aria-expanded="false"
+            aria-controls="main-menu"
+            aria-label="Öppna meny">
+                ☰
+            </button>
+
+            <!-- Navigeringsmeny -->
+
+            <nav aria-label="Huvudmeny">
+
+                <ul id="main-menu">
+
+                    <li><a href="Cafe.html">Home</a></li>
+
+                    <li><a href="om.html">About us</a></li>
+
+                    <li><a href="meny.html">Menu</a></li>
+
+                    <li><a href="kontakt.html">Contact</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- STOR BILD OCH VÄLKOMSTTEXT -->
+
+    <section class="hero" id="start">
+
+        <div class="hero-content">
+
+            <h1>Welcome to Macmacaan</h1>
+
+            <div class="guldlinje"></div>
+
+            <p>
+                
+                Discover beautiful desserts. Excellent coffe,tea and pastries.
+               
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- RUBRIK UNDER BILDEN -->
+
+    <header class="site-header">
+
+        <h2>Some things never go out of style.</h2>
+
+        <p>
+            A little sweetness, a touch of elegance.
+        </p>
+
+        <div class="guldlinje"></div>
+
+    </header>
+
+
+    <!-- HUVUDDELEN AV FRAMSIDAN -->
+
+    <main class="site-content">
+
+        <article class="content-main">
+
+            <h2>Welcome to Macmacaan</h2>
+
+            <p>
+                The Cafe place is inspired by the Somali
+                tradition of welcoming others with warmth.
+                Macmacaan is a place where every guest
+                is received with care and every moment
+                is worth sharing.
+            </p>
+
+            <p>
+                
+            </p>
+
+            <!-- Caféets sloganer -->
+
+            <div class="content-card">
+
+                <h3>A Taste of Elegance</h3>
+
+                <ul>
+
+                    <li>
+                        At Macmacaan, enjoy delicious coffee, tea
+                        and desserts.
+                    </li>
+                    
+                    <li>
+                        Come for a while, stay for the style.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+    <!-- FOOTER OCH SOCIALA MEDIER -->
+
+    <footer class="site-footer">
+
+        <p>
+            &copy; <span id="year"></span>
+            Macmacaan Café. 
+        </p>
+
+        <!-- Sociala medier -->
+
+        <div class="social-icons">
+
+            <a href="#"
+            class="fa fa-facebook"
+            aria-label="Facebook"></a>
+
+            <a href="#"
+            class="fa fa-instagram"
+            aria-label="Instagram"></a>
+
+            <a href="#"
+            class="fa fa-snapchat-ghost"
+            aria-label="Snapchat"></a>
+
+        </div>
+
+        <p>MCN.</p>
+
+    </footer>
+
+</div>
+
+
+<!-- ===== JAVASCRIPT ===== -->
+
+<script>
+
+// Hämtar automatiskt aktuellt år
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+
+// Hämtar knappen för hamburgermenyn
+
+const toggleBtn =
+document.querySelector(".menu-toggle");
+
+
+// Hämtar själva menyn
+
+const menu =
+document.getElementById("main-menu");
+
+
+// Öppnar och stänger menyn när man klickar
+
+toggleBtn.addEventListener("click", () => {
+
+    menu.classList.toggle("show");
+
+    // Kontrollerar om menyn redan är öppen
+
+    const expanded =
+    toggleBtn.getAttribute("aria-expanded") === "true";
+
+    // Uppdaterar knappens tillgänglighetsinformation
+
+    toggleBtn.setAttribute(
+        "aria-expanded",
+        String(!expanded)
+    );
+
+});
+
+</script>
+
+</body>
+</html>

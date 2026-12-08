@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Macmacaan Café</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F5F0E5;
+            color: #49392C;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #777A58;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #F5F0E5;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #F5F0E5;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: #E5D8C3;
+        }
+
+        /* HERO */
+        .hero {
+            background:
+                linear-gradient(rgba(40, 35, 25, 0.45), rgba(40, 35, 25, 0.45)),
+                url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            color: #F5F0E5;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 65px;
+            font-weight: 500;
+        }
+
+        .hero p {
+            color: #F5F0E5;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        /* CONTACT INTRO */
+        .intro {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            color: #756653;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* CONTACT DETAILS */
+        .contact-container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px 30px 80px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .contact-card {
+            background-color: #E5D8C3;
+            padding: 35px 25px;
+            text-align: center;
+        }
+
+        .contact-card h3 {
+            color: #777A58;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            color: #49392C;
+            font-size: 13px;
+            line-height: 2;
+            text-decoration: none;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* LOGO SECTION */
+        .brand-section {
+            text-align: center;
+            padding: 45px 20px;
+            margin-top: 35px;
+            border-top: 1px solid #D8CBB6;
+        }
+
+        .brand-logo {
+            color: #777A58;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 600;
+            letter-spacing: 4px;
+        }
+
+        .brand-section p {
+            color: #756653;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #777A58;
+            color: #F5F0E5;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            font-size: 11px;
+            letter-spacing: 1px;
+            line-height: 2;
+        }
+
+        .footer-links {
+            margin: 15px 0;
+        }
+
+        .footer-links a {
+            color: #F5F0E5;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 12px;
+        }
+
+        .footer-links a:hover {
+            color: #E5D8C3;
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="Cafe.html" class="logo">𝓜𝓪𝓬𝓶𝓪𝓬𝓪𝓪𝓷</a>
+
+        <nav>
+            <a href="Cafe.html">Home</a>
+            <a href="om.html">About Us</a>
+            <a href="meny.html">Menu</a>
+            <a href="kontakt.html">Contact</a>
+           
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div>
+            <h1>Contact Us</h1>
+            <p>We would love to hear from you</p>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro">
+        <h2>Come Say Hello</h2>
+        
+    </section>
+
+    <!-- CONTACT INFORMATION -->
+    <main class="contact-container">
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <h3>Visit Us</h3>
+                <p>
+                    Drottningtorget<br>
+                    Trollhättan, Sweden
+                </p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Email Us</h3>
+                <p>
+                    <a href="mailto:hello@macmacaan.se">
+                        hello@macmacaan.se
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Call Us</h3>
+                <p>
+                    <a href="tel:+46812345678">
+                        +46 8 123 456 78
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Opening Hours</h3>
+                <p>
+                    Monday – Friday: 08:00 – 20:00<br>
+                    Saturday – Sunday: 09:00 – 22:00
+                </p>
+            </div>
+
+        </div>
+
+        <!-- BRAND LOGO -->
+        <section class="brand-section">
+            <div class="brand-logo">MACMACAAN CAFÉ</div>
+            <p>MCN BY S</p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>MCN BY S</h2>
+        
+
+        <div class="footer-links">
+            <a href="Cafe.html">Home</a>
+            <a href="om.html">About Us</a>
+            <a href="meny.html">Menu</a>
+            <a href="kontakt.html">Contact</a>
+        </div>
+
+        <p>© 2026 Macmacaan Café.</p>
+    </footer>
+
+</body>
+</html>

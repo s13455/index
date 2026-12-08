@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Macmacaan</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* GENERAL */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F5F0E5;
+            color: #49392C;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+
+        /* HEADER */
+
+        header {
+            min-height: 100px;
+            background: #777A58;
+            color: #F5F0E5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 5%;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #F5F0E5;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #E5D8C3;
+            border-bottom: 1px solid #E5D8C3;
+            padding-bottom: 5px;
+        }
+
+
+        /* HERO - CAFE IMAGE */
+
+        .hero {
+            min-height: 400px;
+
+            background:
+                linear-gradient(
+                    rgba(35, 30, 22, 0.30),
+                    rgba(35, 30, 22, 0.30)
+                ),
+                url("https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            color: #FFF9ED;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(45px, 7vw, 75px);
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            color: #FFF9ED;
+            margin-top: 15px;
+            font-size: 14px;
+            letter-spacing: 3px;
+        }
+
+
+        /* INTRODUCTION */
+
+        .intro {
+            text-align: center;
+            max-width: 850px;
+            margin: auto;
+            padding: 75px 25px;
+        }
+
+        .intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .intro p {
+            font-size: 16px;
+            line-height: 2;
+        }
+
+        .small-line {
+            width: 65px;
+            height: 2px;
+            background: #B69A61;
+            margin: 20px auto;
+        }
+
+
+        /* OUR STORY */
+
+        .story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+            padding: 50px 8%;
+        }
+
+        .story img {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .story-text h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .story-text p {
+            font-size: 15px;
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+
+        /* PHILOSOPHY */
+
+        .philosophy {
+            background: #777A58;
+            color: #F5F0E5;
+            text-align: center;
+            padding: 75px 25px;
+            margin-top: 50px;
+        }
+
+        .philosophy h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 400;
+        }
+
+        .philosophy p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 2;
+            font-size: 15px;
+        }
+
+
+        /* GALLERY */
+
+        .gallery {
+            padding: 75px 7%;
+            text-align: center;
+        }
+
+        .gallery-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.02);
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #777A58;
+            color: #F5F0E5;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            color: #F5F0E5;
+            font-size: 20px;
+            margin: 0 12px;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            color: #E5D8C3;
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .story {
+                grid-template-columns: 1fr;
+                padding: 35px 7%;
+                gap: 25px;
+            }
+
+            .story img {
+                height: 300px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid img {
+                height: 280px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">𝓜𝓪𝓬𝓶𝓪𝓬𝓪𝓪𝓷</div>
+
+        <nav>
+            <ul>
+                <li><a href="Cafe.html">Home</a></li>
+                <li><a href="om.html">About us</a></li>
+                <li><a href="meny.html">Menu</a></li>
+                <li><a href="kontakt.html">Contact</a></li>
+                
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div>
+            <h1>About Macmacaan</h1>
+            <p>A PLACE TO FEEL AT HOME</p>
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+        <h2>Welcome to Macmacaan</h2>
+
+        <div class="small-line"></div>
+
+        <p>
+            Some things never go out of style.
+            Inspired by the Somali tradition of welcoming others with warmth.
+           
+        </p>
+
+    </section>
+
+
+    <!-- OUR STORY -->
+
+    <section class="story">
+
+        <div>
+
+            <img
+            src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1000&q=85"
+            alt="Warm and elegant cafe interior">
+
+        </div>
+
+
+        <div class="story-text">
+
+            <h2>Our Story</h2>
+
+            <div class="small-line" style="margin-left:0;"></div>
+
+            <p>
+                Macmacaan was created with a love for coffee and tea,
+                beautiful spaces. 
+                Our inspiration comes from the Somali tradition
+                and the joy of sharing special moments.
+            </p>
+
+            <p>
+                We want every guest to feel welcome, comfortable
+                and at home. Whether you visit for a morning coffee
+                or an afternoon with friends, there is always a place
+                for you at MCN.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR Café -->
+
+    <section class="philosophy">
+
+        <h2>Our Café</h2>
+
+        <div class="small-line"></div>
+
+        <p>
+            At MCN, enjoy fine coffee, tea and also delicious desserts.
+	        Come for a while, stay for the style.
+            
+        </p>
+
+    </section>
+
+
+    <!-- CAFE GALLERY -->
+
+    <section class="gallery">
+
+        <h2 class="gallery-heading">
+            A Glimpse Inside MCN Café
+        </h2>
+
+        <div class="small-line"></div>
+
+        <div class="gallery-grid">
+
+            <!-- CAFE INTERIOR -->
+
+            <img
+            src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85"
+            alt="Elegant cafe interior">
+
+
+            <!-- PASTRIES AND CROISSANTS -->
+
+            <img
+            src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85"
+            alt="Fresh pastries and croissants">
+
+
+            <!-- CAKE AND DESSERTS -->
+
+            <img
+            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85"
+            alt="Beautiful cake and desserts">
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>&copy; 2026 Macmacaan • MCN BY S</p>
+
+        <div class="social-icons">
+
+            <a href="#" class="fa fa-facebook"></a>
+
+            <a href="#" class="fa fa-instagram"></a>
+
+            <a href="#" class="fa fa-snapchat-ghost"></a>
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>

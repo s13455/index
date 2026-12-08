@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Macmacaan Café</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F5F0E5;
+            color: #49392C;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #777A58;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #F5F0E5;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #F5F0E5;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #E5D8C3;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 320px;
+            background:
+                linear-gradient(rgba(40, 35, 25, 0.45), rgba(40, 35, 25, 0.45)),
+                url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .hero h1 {
+            color: #F5F0E5;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 65px;
+            font-weight: 500;
+        }
+
+        .hero p {
+            color: #F5F0E5;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        /* INTRODUCTION */
+        .intro {
+            text-align: center;
+            padding: 65px 20px 30px;
+        }
+
+        .intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .intro p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 13px;
+            line-height: 1.9;
+            color: #756653;
+        }
+
+        /* MENU */
+        .menu-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px 30px 80px;
+        }
+
+        .menu-section {
+            margin-top: 55px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            text-align: center;
+            font-size: 12px;
+            color: #897A65;
+            margin-bottom: 30px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 35px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 5px;
+            border-bottom: 1px solid #D8CBB6;
+        }
+
+        .menu-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .menu-item p {
+            font-size: 11px;
+            color: #897A65;
+            line-height: 1.6;
+        }
+
+        .price {
+            color: #777A58;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .size-note {
+            background-color: #E5D8C3;
+            text-align: center;
+            padding: 20px;
+            margin: 30px auto 0;
+            max-width: 550px;
+            line-height: 2;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .size-note strong {
+            color: #777A58;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #777A58;
+            color: #F5F0E5;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            font-size: 11px;
+            letter-spacing: 1px;
+            line-height: 2;
+        }
+
+        .footer-links {
+            margin: 15px 0;
+        }
+
+        .footer-links a {
+            color: #F5F0E5;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 12px;
+        }
+
+        .footer-links a:hover {
+            color: #E5D8C3;
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="Cafe.html" class="logo"> 𝓜𝓪𝓬𝓶𝓪𝓬𝓪𝓪𝓷 </a>
+
+        <nav>
+            <a href="Cafe.html">Home</a>
+            <a href="om.html">About Us</a>
+            <a href="meny.html">Menu</a>
+            <a href="kontakt.html">Contact</a>
+            
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div>
+            <h1>Our Menu</h1>
+            <p>A little taste of happiness</p>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro">
+        <h2>Something Special for Everyone</h2>
+        <p>
+            Welcome to Macmacaan Café. Discover our selection of freshly
+            prepared cakes, delicious cookies, coffee, tea and matcha.
+            Every treat is made to make your day a little sweeter.
+        </p>
+    </section>
+
+    <main class="menu-container">
+
+        <!-- CAKES AND DESSERTS -->
+        <section class="menu-section">
+            <h2 class="section-title">Cakes & Desserts</h2>
+            <p class="section-description">Sweet treats made with love</p>
+
+            <div class="menu-grid">
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Tiramisu</h3>
+                        <p>Creamy Italian dessert with coffee and cocoa.</p>
+                    </div>
+                    <span class="price">65 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Chocolate Mud Cake</h3>
+                        <p>Rich and soft chocolate cake.</p>
+                    </div>
+                    <span class="price">45 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Cinnamon Bun</h3>
+                        <p>Freshly baked bun with cinnamon.</p>
+                    </div>
+                    <span class="price">25 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Doolsho</h3>
+                        <p>Traditional somali sponge cake</p>
+                    </div>
+                    <span class="price">55 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Princess Cake – Slice</h3>
+                        <p>Classic Swedish cake with cream and marzipan.</p>
+                    </div>
+                    <span class="price">55 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Xalwo and biskut</h3>
+                         
+                        <p>Classic traditional Somali dessert.</p>
+                    </div>
+                    <span class="price">55 kr</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- COOKIES -->
+        <section class="menu-section">
+            <h2 class="section-title">Cookies & Biscuits</h2>
+            
+
+            <div class="menu-grid">
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Chocolate Chip Cookie</h3>
+                        
+                    </div>
+                    <span class="price">30 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Double Chocolate Cookie</h3>
+                        
+                    </div>
+                    <span class="price">30 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>White Chocolate Cookie</h3>
+                       
+                    </div>
+                    <span class="price">30 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Oatmeal Cookie</h3>
+                        <p> Classic.</p>
+                    </div>
+                    <span class="price">30 kr</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- COFFEE -->
+        <section class="menu-section">
+            <h2 class="section-title">Coffee Collection</h2>
+            <p class="section-description">Your favourite coffee, your way</p>
+
+            <div class="menu-grid">
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Espresso</h3>
+                        <p>Strong and rich Italian coffee.</p>
+                    </div>
+                    <span class="price">45 / 65 / 85 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Cappuccino</h3>
+                        <p>Espresso with steamed milk and foam.</p>
+                    </div>
+                    <span class="price">45 / 65 / 85 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Caffè Latte</h3>
+                        <p>Smooth espresso with creamy milk.</p>
+                    </div>
+                    <span class="price">45 / 65 / 85 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Vanilla Latte</h3>
+                        <p>Latte with sweet vanilla flavour.</p>
+                    </div>
+                    <span class="price">45 / 65 / 85 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Caramel Latte</h3>
+                        <p>Latte with delicious caramel flavour.</p>
+                    </div>
+                    <span class="price">45 / 65 / 85 kr</span>
+                </div>
+
+                
+            </div>
+
+            <div class="size-note">
+                <strong>COFFEE SIZES & PRICES</strong><br>
+                SMALL – 45 kr<br>
+                MEDIUM – 65 kr<br>
+                LARGE – 85 kr
+            </div>
+        </section>
+
+        <!-- TEA -->
+        <section class="menu-section">
+            <h2 class="section-title">Tea</h2>
+            <p class="section-description"></p>
+
+            <div class="menu-grid">
+
+                <div class="menu-item">
+                    <div>
+                        <h3>English Breakfast Tea</h3>
+                        <p>Classic and full-bodied black tea.</p>
+                    </div>
+                    <span class="price"> 45 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Green Tea</h3>
+                        <p>Light and refreshing green tea.</p>
+                    </div>
+                    <span class="price"> 35 kr</span>
+                
+				</div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Chai Latte</h3>
+                        <p>Black tea with milk and warming spices.</p>
+                    </div>
+                    <span class="price"> 45 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Vanilla Tea</h3>
+                        <p>Smooth tea with sweet vanilla notes.</p>
+                    </div>
+                    <span class="price"> 45 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Mint Tea</h3>
+                        <p>Fresh and soothing mint infusion.</p>
+                    </div>
+                    <span class="price"> 35 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Peach Tea</h3>
+                        <p>Fruity tea with a sweet peach flavour.</p>
+                    </div>
+                    <span class="price"> 35 kr</span>
+             
+
+                <div class="menu-item">
+                    <div>
+                       
+                   
+
+            
+
+            
+            </div>
+        </section>
+
+        <!-- MATCHA -->
+        <section class="menu-section">
+            <h2 class="section-title">Matcha Collection</h2>
+            <p class="section-description">A colourful collection of matcha favourites</p>
+
+            <div class="menu-grid">
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Classic Matcha</h3>
+                        <p>Traditional matcha with a smooth taste.</p>
+                    </div>
+                    <span class="price">85 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Strawberry Matcha</h3>
+                        <p>Matcha with sweet strawberry flavour.</p>
+                    </div>
+                    <span class="price">85 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Mango Matcha</h3>
+                        <p>Matcha with tropical mango flavour.</p>
+                    </div>
+                    <span class="price">85 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Vanilla Matcha</h3>
+                        <p>Matcha with smooth vanilla flavour.</p>
+                    </div>
+                    <span class="price">85 kr</span>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <h3>Blueberry Matcha</h3>
+                        <p>Matcha with fruity blueberry flavour.</p>
+                    </div>
+                    <span class="price">85 kr</span>
+                </div>
+
+            </div>
+
+            <div class="size-note">
+                <strong>MATCHA</strong><br>
+                REGULAR SIZE – 85 kr
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2> Macmacaan Café </h2>
+        
+        <div class="footer-links">
+            <a href="Cafe.html">Home</a>
+            <a href="om.html">About Us</a>
+            <a href="meny.html">Menu</a>
+            <a href="kontakt.html">Contact</a>
+        </div>
+
+        <p>© 2026 MCN Café BY S.</p>
+    </footer>
+
+</body>
+</html>
